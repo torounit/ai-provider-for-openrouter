@@ -33,12 +33,14 @@ The package is not published on Packagist, so add this repository to the `reposi
 
 ### As a WordPress Plugin
 
-1. Download the plugin files
-2. Upload to `/wp-content/plugins/ai-provider-for-openrouter/`
+1. Download `ai-provider-for-openrouter-x.y.z.zip` from the [latest release](https://github.com/torounit/ai-provider-for-openrouter/releases/latest)
+2. Upload it in **Plugins > Add Plugin > Upload Plugin**
 3. Activate the plugin through the WordPress admin
 4. Enter your API key in **Settings > Connectors**
 
 This plugin is distributed through GitHub only. A different plugin with the same slug exists on WordPress.org, so this plugin sets the `Update URI` header to prevent WordPress from offering that plugin as an update.
+
+To get updates, install [Git Updater](https://git-updater.com/). It updates the plugin from the zip file attached to the latest release.
 
 ## Usage
 
@@ -142,6 +144,13 @@ To use your API key in that environment, create a `.wp-env.override.json` file (
     }
 }
 ```
+
+### Releasing
+
+1. Update `Version` in `plugin.php` and merge it into `main`
+2. Publish a GitHub release with the version as its tag, e.g. `0.2.0`
+
+The Release workflow then builds the plugin zip and attaches it to the release.
 
 ## License
 
