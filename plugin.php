@@ -6,13 +6,16 @@
  * Description:       AI Provider for OpenRouter for the WordPress AI Client.
  * Requires at least: 7.2
  * Requires PHP:      8.3
- * Version:           0.1.0
+ * Version:           0.2.0
  * Author:            Toro_Unit
  * Author URI:        https://torounit.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://spdx.org/licenses/GPL-2.0-or-later.html
  * Text Domain:       ai-provider-for-openrouter
  * Update URI:        https://github.com/torounit/ai-provider-for-openrouter
+ * GitHub Plugin URI: torounit/ai-provider-for-openrouter
+ * Primary Branch:    main
+ * Release Asset:     true
  *
  * @package ToroUnit\OpenRouterAiProvider
  */
@@ -66,3 +69,26 @@ function register_provider(): void
 }
 
 add_action('init', __NAMESPACE__ . '\\register_provider', 5);
+
+/**
+ * Makes Git Updater update this plugin from GitHub.
+ *
+ * A different plugin with the same slug exists on WordPress.org, and Git Updater leaves the updates of
+ * such plugins to WordPress.org unless they are listed here.
+ *
+ * @since 0.2.0
+ *
+ * @link https://github.com/afragen/git-updater
+ *
+ * @param mixed $overrides Plugin files and theme slugs that are updated by Git Updater.
+ * @return list<string> Plugin files and theme slugs, including this plugin.
+ */
+function override_dot_org_updates($overrides): array
+{
+    $overrides = is_array($overrides) ? array_values(array_filter($overrides, 'is_string')) : [];
+    $overrides[] = plugin_basename(__FILE__);
+
+    return $overrides;
+}
+
+add_filter('gu_override_dot_org', __NAMESPACE__ . '\\override_dot_org_updates');
